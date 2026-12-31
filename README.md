@@ -2,6 +2,8 @@
 
 **If the agent is already QAing the feature, why not record it and show it to you?**
 
+> Read the full write-up: [Frontend QA in the Agentic Era →](https://nuno-vieira.github.io/ui-qa-skill/)
+
 https://github.com/user-attachments/assets/c829b76c-91f7-49b1-a7a0-4c213f7fc297
 
 - **Cross-platform UI QA workflow** — Works across iOS, Android, Web, React Native, and Flutter.
