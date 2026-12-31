@@ -2,7 +2,7 @@
 
 **If the agent is already QAing the feature, why not record it and show it to you?**
 
-https://github.com/user-attachments/assets/b8aefa54-3919-42b9-9a78-4a905846760c
+https://github.com/user-attachments/assets/c829b76c-91f7-49b1-a7a0-4c213f7fc297
 
 - **Cross-platform UI QA workflow** — Works across iOS, Android, Web, React Native, and Flutter.
 - **Records every scenario and edge case** — Captures short video clips across user flows, modified code paths, and UI edge cases to catch visual bugs and regressions before merge.
