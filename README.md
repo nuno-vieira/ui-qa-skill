@@ -5,7 +5,7 @@
 https://github.com/user-attachments/assets/b8aefa54-3919-42b9-9a78-4a905846760c
 
 - **Cross-platform UI QA workflow** — Works across iOS, Android, Web, React Native, and Flutter.
-- **Records every scenario and edge case** — Captures short, 1.5× video clips covering happy paths, dark mode, accessibility text sizes, RTL, and more.
+- **Records every scenario and edge case** — Captures short 1.5× video clips across user flows, modified code paths, and UI edge cases to catch visual bugs and regressions before merge.
 - **Simulates hard-to-reproduce states** — Pairs with local backends, proxies, or route interception to test slow networks, timeouts, partial failures, and server errors.
 - **Auto-fixes findings** — Iterates on UI bugs it detects and re-records until scenarios pass.
 - **Flags issues when a human is needed** — Links every finding directly to the failing recording so you can inspect and decide.
