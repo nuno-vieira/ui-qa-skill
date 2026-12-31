@@ -2,6 +2,8 @@
 
 **If the agent is already QAing the feature, why not record it and show it to you?**
 
+https://github.com/user-attachments/assets/b8aefa54-3919-42b9-9a78-4a905846760c
+
 When a feature is large and has plenty of use cases and edge cases, it is much easier to watch a handful of short recordings than to manually QA every scenario yourself.
 
 `ui-qa` is an open [Agent Skill](https://agentskills.io) for running recorded, end-to-end UI QA passes on any platform (**iOS**, **Android**, **Web**, **React Native**, **Flutter**). Instead of handing you a text summary claiming *"tested and looks good"*, the agent:
