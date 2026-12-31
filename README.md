@@ -29,6 +29,10 @@ Pair it with a local backend or fault-injection proxy (`references/faking-states
 
 ![Frontend QA Agent Loop: Before and After](assets/before-after.png)
 
+## Average Costs
+
+![UI QA Skill Average Costs](assets/average-costs.png)
+
 ## Install
 
 Using the [skills.sh CLI](https://skills.sh) (works with Cursor, Claude Code, Codex, and other Agent Skills compatible tools):
