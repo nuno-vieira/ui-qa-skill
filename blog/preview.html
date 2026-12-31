@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frontend QA in the Agentic Era — Blog Post Preview</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --bg-subtle: #f7f8fa;
+    --surface: #ffffff;
+    --surface-muted: #f4f5f7;
+    --fg: #111113;
+    --fg-body: #27272a;
+    --muted: #63636e;
+    --line: #e6e7ec;
+    --line-strong: #d4d6de;
+    --accent: #0052d9;
+    --accent-bright: #005fff;
+    --accent-soft: rgba(0, 95, 255, 0.08);
+    --frame-shadow: 0 12px 36px rgba(9, 9, 11, 0.09), 0 2px 6px rgba(9, 9, 11, 0.05);
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0a0c;
+    --bg-subtle: #111115;
+    --surface: #121216;
+    --surface-muted: #18181e;
+    --fg: #fafafa;
+    --fg-body: #d4d4dc;
+    --muted: #9898a6;
+    --line: #23232b;
+    --line-strong: #32323e;
+    --accent: #60a5fa;
+    --accent-bright: #3b82f6;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --frame-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg-body);
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.74;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-bright), #60a5fa);
+    z-index: 100;
+    transition: width 60ms linear;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+
+  .preview-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .btn-pill:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-muted);
+  }
+
+  article {
+    padding: 44px 24px 96px;
+  }
+
+  .prose {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .wide {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .hero-header {
+    margin-bottom: 30px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 780;
+    line-height: 1.09;
+    letter-spacing: -0.036em;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+
+  .subtitle {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0 0 24px;
+    letter-spacing: -0.015em;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #005fff, #60a5fa);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .byline-name {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .byline-sep {
+    opacity: 0.45;
+  }
+
+  .hero-banner {
+    margin: 30px auto 44px;
+  }
+
+  .prose p {
+    margin: 0 0 22px;
+  }
+
+  .prose h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 740;
+    line-height: 1.25;
+    letter-spacing: -0.026em;
+    color: var(--fg);
+    margin: 48px 0 16px;
+  }
+
+  .prose a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: opacity 120ms ease;
+  }
+
+  .prose a:hover {
+    opacity: 0.78;
+  }
+
+  .workflow-list {
+    margin: 0 0 28px;
+    padding: 20px 24px 20px 44px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .workflow-list li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+
+  .workflow-list li:last-child {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  figure {
+    margin: 38px auto;
+  }
+
+  .media-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #08080a;
+    border: 1px solid var(--line);
+    box-shadow: var(--frame-shadow);
+  }
+
+  .media-frame img,
+  .media-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .media-frame img[data-zoom] {
+    cursor: zoom-in;
+  }
+
+  .media-frame.pr-frame {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .video-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(10, 10, 14, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f4f4f6;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+
+  .report-stack {
+    display: grid;
+    gap: 18px;
+  }
+
+  .report-sublabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #101014;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #a1a1aa;
+  }
+
+  .report-sublabel span:first-child {
+    color: #e4e4e7;
+    font-weight: 600;
+  }
+
+  figcaption {
+    max-width: 700px;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .closing-quote {
+    margin: 44px 0 36px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--accent-bright);
+    background: var(--bg-subtle);
+    border-radius: 0 14px 14px 0;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  .cta-card {
+    margin-top: 44px;
+    padding: 28px;
+    border-radius: 16px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 16px;
+  }
+
+  .cta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .cta-title {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .install-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px 12px 18px;
+    border-radius: 10px;
+    background: #0c0c10;
+    border: 1px solid #262630;
+    color: #f4f4f6;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    overflow-x: auto;
+  }
+
+  .install-row code {
+    white-space: nowrap;
+  }
+
+  .install-row .prompt {
+    color: #60a5fa;
+    user-select: none;
+    margin-right: 8px;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid #323240;
+    background: #181820;
+    color: #e4e4e7;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .copy-btn:hover {
+    background: #22222d;
+    border-color: #4b4b60;
+  }
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 140ms ease;
+  }
+
+  .github-link:hover {
+    opacity: 0.86;
+  }
+
+  dialog.lightbox {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(94vw, 1360px);
+    max-height: 92vh;
+    overflow: visible;
+  }
+
+  dialog.lightbox::backdrop {
+    background: rgba(5, 5, 8, 0.86);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-inner {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+  }
+
+  .lightbox-inner img {
+    max-width: min(92vw, 1320px);
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.65);
+  }
+
+  .lightbox-caption {
+    color: #d4d4dc;
+    font-size: 14px;
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(16, 16, 20, 0.85);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    article { padding: 28px 18px 72px; }
+    .topbar-inner { padding: 10px 16px; }
+    .workflow-list { padding: 16px 18px 16px 34px; }
+    .closing-quote { font-size: 19px; padding: 18px 20px; }
+    .cta-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+
+  <nav class="topbar" aria-label="Preview controls">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span>Frontend QA in the Agentic Era</span>
+        <span class="preview-pill">Blog Preview</span>
+      </div>
+      <div class="topbar-controls">
+        <a class="btn-pill" href="https://github.com/nuno-vieira/ui-qa-skill" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <button class="btn-pill" id="theme-toggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <header class="prose hero-header">
+      <div class="kicker">Engineering · AI Workflows · Frontend QA</div>
+      <h1>Frontend QA in the Agentic Era</h1>
+      <p class="subtitle">“Trust, but verify.” Why your coding agent should video-record every UI scenario and edge case it tests.</p>
+      <div class="byline">
+        <div class="avatar" aria-hidden="true">NV</div>
+        <span class="byline-name">Nuno Vieira</span>
+        <span class="byline-sep">·</span>
+        <span>Stream SDK Engineering</span>
+        <span class="byline-sep">·</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <figure class="wide hero-banner">
+      <div class="media-frame">
+        <img src="01-banner.png" alt="Frontend QA in the Agentic Era — Trust, but verify banner" data-zoom>
+      </div>
+    </figure>
+
+    <section class="prose">
+      <p>Over the last year, AI coding agents have improved so much that many of us barely write code by hand anymore. We’ve moved from vibe coding to software factories with barely any humans in the loop.</p>
+
+      <p>Yet in any real, large-scale codebase, it is hard to argue that humans don’t need to review PRs or manually QA new features and bug fixes. The promise is that as long as you build good verifications that a feature works as intended or a bug is fixed, you should be good to go with no human required. We already know how that can be a bad idea: <em>Todoist’s CEO says AI review missed malicious PRs</em>.</p>
+
+      <p>Security is an extreme case, but you run into the same verification gap in everyday product work — especially on the frontend.</p>
+
+      <p>For some codebases, adding reliable verifications is straightforward; in fact, they were probably already in place (unit tests, integration tests, E2E tests). For backend development, these checks can be very accurate because they are mostly text-based, which is a piece of cake for AI agents. For UI, it is a bit different. Sure, we have E2E UI tests and snapshot tests, and agents use those too, but they only verify that the end goal is achieved. Were there any UI glitches? Did scrolling feel smooth? Did an unrelated component break?</p>
+
+      <h2>The manual QA bottleneck</h2>
+
+      <p>Right now, most frontend engineers’ workflows look like this:</p>
+
+      <ol class="workflow-list">
+        <li>Dev asks the agent to implement a new feature, or an agent picks up a new task automatically.</li>
+        <li>Agent implements the feature, runs it on a simulator or browser to confirm it works, adds tests, and opens a pull request.</li>
+        <li>Dev manually QAs the feature themselves and spots that scrolling does not feel right and that it also broke a component from another feature.</li>
+        <li>Dev tells the agent what they saw and asks it to fix it, and “make no mistakes.”</li>
+        <li>Repeat.</li>
+      </ol>
+    </section>
+
+    <figure class="wide">
+      <div class="media-frame">
+        <img src="02-before-after.png" alt="Before and after comparison of the Frontend QA Agent Loop" data-zoom>
+      </div>
+      <figcaption>Moving recording and verification inside the agent loop lets the agent catch and fix regressions on its own — leaving the developer to review short clips once and merge.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>If the agent already QAs it, make it record itself</h2>
+
+      <p>If the agent is already QAing the feature, why not record it and show it to you? There’s no need for the developer to QA every scenario again. When a feature is big enough and has many use cases and edge cases, it is much easier to just watch a handful of videos than to test everything yourself. Of course, at the end, once the whole feature is done and you are happy with the videos, you should still test it yourself (or do you really?), but there is no need to manually QA every single scenario. It’s also much easier to communicate with the AI agent when you are not happy with how something works, since it can also just “watch” the video instead of testing it all over again.</p>
+    </section>
+
+    <figure class="wide">
+      <div class="media-frame">
+        <span class="video-badge">0:45 DEMO</span>
+        <video controls playsinline preload="metadata" poster="08-last-slide.png">
+          <source src="03-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video playback.
+        </video>
+      </div>
+    </figure>
+
+    <section class="prose">
+      <h2>Testing edge cases nobody wants to reproduce by hand</h2>
+
+      <p>If you’ve worked with great manual QA engineers in the past, you know they always find a way to break things and think of edge cases nobody else considered. AI agents are getting pretty good at that too, since they can analyze every branch in the codebase. Pair that with a local server and you can simulate states that are painful to reproduce on staging: errors, edge cases, slow networks, and empty states.</p>
+
+      <p>This way of working has been a game changer when building complex new features with lots of scenarios and edge cases for the SDK teams at <a href="https://x.com/getstream_io" target="_blank" rel="noopener">@getstream_io</a>.</p>
+
+      <h2>Two ways we share the results</h2>
+
+      <p>I’ve open-sourced a similar skill to what we use at Stream here: <a href="https://github.com/nuno-vieira/ui-qa-skill" target="_blank" rel="noopener">github.com/nuno-vieira/ui-qa-skill</a> — feel free to use it and adapt it to your needs. What really matters is the concept. For larger features, we publish the QA reports to Claude Artifacts so engineers and designers can comment directly on the scenarios and videos — letting designers review real interactions and edge cases before merge without ever having to check out a branch or build the app.</p>
+    </section>
+
+    <figure class="wide">
+      <div class="report-stack">
+        <div class="media-frame">
+          <div class="report-sublabel">
+            <span>1 · HTML QA Report Overview</span>
+            <span>Click image to enlarge</span>
+          </div>
+          <img src="04-report-overview.png" alt="Interactive HTML QA report showing pass/fail summary ring, findings, and scenario cards" data-zoom>
+        </div>
+        <div class="media-frame">
+          <div class="report-sublabel">
+            <span>2 · Scenario Drill-Down Modal</span>
+            <span>Inline checks + 1.5× recording</span>
+          </div>
+          <img src="05-report-modal.png" alt="Scenario modal displaying passed and failed checks next to the recorded app clip" data-zoom>
+        </div>
+      </div>
+      <figcaption>For larger features, a single self-contained HTML report surfaces findings at the top and opens each scenario’s checks alongside its 1.5× screen recording.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <p>For smaller features, putting the scenarios and videos straight into the GitHub PR description is enough; you can see an example in the “Showcase” section of this PR: <a href="https://github.com/GetStream/stream-chat-swiftui/pull/1739" target="_blank" rel="noopener">#1739</a>.</p>
+    </section>
+
+    <figure class="wide">
+      <div class="media-frame pr-frame">
+        <img src="06-pr-example.png" alt="GitHub PR #1739 Showcase section with collapsible QA scenarios and inline video" data-zoom>
+      </div>
+      <figcaption>For smaller PRs, collapsible scenario checklists and inline clips live directly inside the GitHub PR description (<a href="https://github.com/GetStream/stream-chat-swiftui/pull/1739" target="_blank" rel="noopener">stream-chat-swiftui#1739</a>).</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>What does a full QA pass actually cost?</h2>
+
+      <p>The first concern most teams have is speed, video bloat, and token spend. In practice, a full 6–7 scenario pass takes about 7 minutes, encodes to roughly 200 KB per clip, and costs around $0.37–$0.52.</p>
+    </section>
+
+    <figure class="wide">
+      <div class="media-frame">
+        <img src="07-benchmarks.png" alt="UI QA Skill Average Costs: ~7 min recording time, ~200 KB per video, $0.37-$0.52 token cost" data-zoom>
+      </div>
+      <figcaption>Measured across 59 recorded scenarios (H.264 Main, 540px, 30 fps) — well under GitHub’s per-clip upload limit even for 30-scenario suites.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <blockquote class="closing-quote">
+        As the old saying goes: “Trust, but verify.”
+      </blockquote>
+
+      <div class="cta-card">
+        <div class="cta-top">
+          <div>
+            <p class="cta-title">Try the open-source UI QA skill</p>
+            <p class="cta-desc">Works across iOS, Android, Web, React Native, and Flutter.</p>
+          </div>
+          <a class="github-link" href="https://github.com/nuno-vieira/ui-qa-skill" target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </div>
+        <div class="install-row">
+          <code><span class="prompt">$</span>npx skills add nuno-vieira/ui-qa-skill</code>
+          <button class="copy-btn" id="copy-cmd" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">×</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const progress = document.getElementById("progress");
+
+      function syncToggle() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        toggle.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+
+      toggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        syncToggle();
+      });
+      syncToggle();
+
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        progress.style.width = pct.toFixed(2) + "%";
+      }, { passive: true });
+
+      const copyBtn = document.getElementById("copy-cmd");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("npx skills add nuno-vieira/ui-qa-skill");
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+        } catch {
+          copyBtn.textContent = "Select to copy";
+        }
+      });
+
+      const dialog = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCap = document.getElementById("lightbox-caption");
+      const lbClose = document.getElementById("lightbox-close");
+
+      document.querySelectorAll("img[data-zoom]").forEach((img) => {
+        img.addEventListener("click", () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          const fig = img.closest("figure");
+          const cap = fig ? fig.querySelector("figcaption") : null;
+          lbCap.textContent = cap ? cap.textContent : img.alt;
+          dialog.showModal();
+        });
+      });
+
+      lbClose.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+</body>
+</html>
