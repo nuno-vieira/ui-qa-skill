@@ -4,6 +4,13 @@
 
 https://github.com/user-attachments/assets/b8aefa54-3919-42b9-9a78-4a905846760c
 
+- **Cross-platform UI QA workflow** — Works across iOS, Android, Web, React Native, and Flutter.
+- **Records every scenario and edge case** — Captures short, 1.5× video clips covering happy paths, dark mode, accessibility text sizes, RTL, and more.
+- **Simulates hard-to-reproduce states** — Pairs with local backends, proxies, or route interception to test slow networks, timeouts, partial failures, and server errors.
+- **Auto-fixes findings** — Iterates on UI bugs it detects and re-records until scenarios pass.
+- **Flags issues when a human is needed** — Links every finding directly to the failing recording so you can inspect and decide.
+- **Shareable reports anywhere** — Embed inline videos in GitHub PR descriptions, or publish a self-contained HTML report to Claude Artifacts, Cursor Canvas, or your own host.
+
 When a feature is large and has plenty of use cases and edge cases, it is much easier to watch a handful of short recordings than to manually QA every scenario yourself.
 
 `ui-qa` is an open [Agent Skill](https://agentskills.io) for running recorded, end-to-end UI QA passes on any platform (**iOS**, **Android**, **Web**, **React Native**, **Flutter**). Instead of handing you a text summary claiming *"tested and looks good"*, the agent:
