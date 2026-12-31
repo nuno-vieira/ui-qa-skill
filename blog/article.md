@@ -6,7 +6,7 @@
 
 Over the last year, AI coding agents have improved so much that many of us barely write code by hand anymore. We’ve moved from vibe coding to software factories with barely any humans in the loop.
 
-Yet in any real, large-scale codebase, it is hard to argue that humans don’t need to review PRs or manually QA new features and bug fixes. The promise is that as long as you build good verifications that a feature works as intended or a bug is fixed, you should be good to go with no human required. We already know how that can be a bad idea: *Todoist’s CEO says AI review missed malicious PRs*.
+Yet in any real, large-scale codebase, it is hard to argue that humans don’t need to review PRs or manually QA new features and bug fixes. The promise is that as long as you build good verifications that a feature works as intended or a bug is fixed, you should be good to go with no human required. We already know how that can be a bad idea: [Todoist’s CEO says AI review missed malicious PRs](https://ackuity.ai/rogue-pixel/todoist-ai-reviewer).
 
 Security is an extreme case, but you run into the same verification gap in everyday product work — especially on the frontend.
 
