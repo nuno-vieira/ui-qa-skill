@@ -1,0 +1,112 @@
+{
+  "title": "Search & Filters QA",
+  "links": [
+    {
+      "label": "Design",
+      "url": "https://www.figma.com/design/<file>/<name>?node-id=<node>"
+    }
+  ],
+  "speed": 1.5,
+  "findings": [
+    {
+      "severity": "major",
+      "title": "Retry button does not recover after a partial section timeout",
+      "details": "Tapping Retry sends a second request, which succeeds with HTTP 200 in the proxy log, but the Projects section stays stuck on the error card. Expected: the error card clears and projects render.",
+      "scenarios": [
+        "s04"
+      ]
+    },
+    {
+      "severity": "minor",
+      "title": "Filter chip count truncates at largest accessibility text size",
+      "details": "The active filter badge clips to \"2…\" at accessibility-extra-extra-extra-large instead of expanding.",
+      "scenarios": [
+        "s03"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s01",
+      "name": "Search returns matching items and persists across navigation",
+      "status": "pass",
+      "result": "Typing \"roadmap\" filters results after debounce; opening an item and returning keeps query and scroll position.",
+      "video": "s01-search-basic.mp4",
+      "area": "Search",
+      "checks": [
+        {
+          "expect": "Results matching \"roadmap\" render after debounce",
+          "seen": "3 matching rows visible in accessibility tree; GET /api/search?q=roadmap returned 200",
+          "ok": true
+        },
+        {
+          "expect": "Navigating into a result and back preserves query and results",
+          "seen": "Search field still contains \"roadmap\" with 3 rows visible after back navigation",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "Slow response shows loading skeleton cleanly",
+      "status": "pass",
+      "result": "With a 3s delayed response, skeleton placeholders appear without layout jump and transition cleanly to real rows.",
+      "video": "s02-slow-response.mp4",
+      "area": "Search",
+      "faked": true,
+      "checks": [
+        {
+          "expect": "Loading skeleton appears while request is in flight",
+          "seen": "Proxy log recorded fault 'slow search' (3000ms); skeleton rows visible before response arrived",
+          "ok": true
+        },
+        {
+          "expect": "Real results replace skeletons once response arrives",
+          "seen": "Skeleton rows disappeared and 3 items rendered after 3s",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "Largest accessibility text size",
+      "status": "partial",
+      "result": "Result rows expand cleanly without clipping, but the active filter count badge truncates.",
+      "video": "s03-large-text.mp4",
+      "area": "Accessibility",
+      "checks": [
+        {
+          "expect": "Result row titles and subtitles wrap cleanly without clipping",
+          "seen": "All 3 rows expanded vertically and full titles are present in accessibility tree",
+          "ok": true
+        },
+        {
+          "expect": "Active filter chip displays full count label",
+          "seen": "Badge text truncated to \"2…\" on screen",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "name": "Partial section timeout and retry recovery",
+      "status": "fail",
+      "result": "Projects section shows error state when timed out once, but tapping Retry fails to replace the error card.",
+      "video": "s04-partial-timeout-retry.mp4",
+      "area": "Error states",
+      "faked": true,
+      "checks": [
+        {
+          "expect": "Timed-out Projects section renders an inline error card while People section renders normally",
+          "seen": "Proxy log recorded fault 'projects timeout once'; People rendered 2 rows and Projects showed Retry card",
+          "ok": true
+        },
+        {
+          "expect": "Tapping Retry fetches Projects and replaces the error card",
+          "seen": "Proxy log shows un-faked retry returned 200 with 4 projects, but UI still shows Retry card",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

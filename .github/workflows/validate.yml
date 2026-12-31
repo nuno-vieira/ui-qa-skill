@@ -1,0 +1,76 @@
+name: Validate Skill
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate skill, scripts, and report pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          skill_dir = Path("skills/ui-qa")
+          text = (skill_dir / "SKILL.md").read_text()
+          m = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+          assert m, "SKILL.md missing YAML frontmatter"
+          fm = m.group(1)
+          name_m = re.search(r"^name:\s*(.+)$", fm, re.MULTILINE)
+          desc_m = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
+          assert name_m and name_m.group(1).strip() == skill_dir.name, "frontmatter name must match directory name"
+          assert desc_m and 1 <= len(desc_m.group(1).strip()) <= 1024, "frontmatter description must be 1-1024 chars"
+          print("Frontmatter valid:", name_m.group(1).strip())
+          PY
+
+      - name: Check script syntax and permissions
+        run: |
+          for f in skills/ui-qa/scripts/*.sh; do
+            test -x "$f" || { echo "Not executable: $f" >&2; exit 1; }
+            bash -n "$f"
+          done
+          for f in skills/ui-qa/scripts/*.py; do
+            test -x "$f" || { echo "Not executable: $f" >&2; exit 1; }
+            python3 -m py_compile "$f"
+          done
+
+      - name: Smoke-test encode and report builders
+        run: |
+          set -euo pipefail
+          TMP=$(mktemp -d)
+          mkdir -p "$TMP/raw" "$TMP/videos" "$TMP/results"
+          ffmpeg -nostdin -loglevel error -y -f lavfi -i color=c=blue:s=390x844:d=2 "$TMP/raw/s01.mov"
+          skills/ui-qa/scripts/encode.sh "$TMP/raw/s01.mov" "$TMP/videos/s01.mp4"
+          cat > "$TMP/results/s01.json" <<'JSON'
+          {
+            "id": "s01",
+            "name": "Smoke scenario",
+            "status": "pass",
+            "result": "Rendered cleanly.",
+            "video": "s01.mp4",
+            "checks": [{"expect": "Visible", "seen": "Visible", "ok": true}]
+          }
+          JSON
+          cat > "$TMP/scenarios.json" <<'JSON'
+          {
+            "title": "CI Smoke QA",
+            "speed": 1.5,
+            "findings": [],
+            "scenarios_dir": "results"
+          }
+          JSON
+          python3 skills/ui-qa/scripts/build_report.py "$TMP/scenarios.json" "$TMP/report"
+          python3 skills/ui-qa/scripts/build_pr_report.py "$TMP/scenarios.json" "$TMP/pr.md" --app Demo --branch main --device Simulator
+          test -s "$TMP/report/index.html"
+          test -s "$TMP/pr.md"

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f6f7f9, #101318);
+    --surface: light-dark(#ffffff, #181c23);
+    --fg: light-dark(#16191f, #e8ebf0);
+    --muted: light-dark(#5b6372, #9aa3b2);
+    --line: light-dark(#dde1e7, #2a303a);
+    --accent: light-dark(#2563eb, #60a5fa);
+    --bad: light-dark(#c4122f, #ff6b81);
+    --warn: light-dark(#9a5b00, #f0b45a);
+    --warn-fill: light-dark(#f5b324, #f0b45a);
+    --good: light-dark(#1b7a3d, #5fd38a);
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  main { max-width: 1120px; margin: 0 auto; display: grid; gap: 32px; padding: max(40px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+  header { display: grid; gap: 10px; }
+  h1 { font-size: 28px; font-weight: 650; margin: 0; line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+  .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; width: fit-content; }
+  .ring { width: 128px; height: 128px; display: block; }
+  .ring circle { fill: none; }
+  .ring .track { stroke: var(--line); }
+  .ring .arc.passed { stroke: var(--good); } .ring .arc.findings { stroke: var(--warn-fill); } .ring .arc.failed { stroke: var(--bad); }
+  .ring text { text-anchor: middle; fill: var(--fg); }
+  .ring .ring-value { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .ring .ring-label { font-size: 11px; fill: var(--muted); }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+  .legend li { display: grid; grid-template-columns: 20px auto 3ch; gap: 10px; align-items: center; }
+  .legend b { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+  .swatch { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+  .swatch.passed { background: var(--good); } .swatch.failed { background: var(--bad); } .swatch.findings { background: var(--warn-fill); color: #0b0b0b; }
+  .ring-note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+  .finding:target { border-color: var(--accent); }
+  .finding .where { font-size: 14px; }
+  .none { color: var(--muted); }
+  .chip { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .major, .fail { color: var(--bad); } .minor, .partial { color: var(--warn); } .note { color: var(--muted); } .pass { color: var(--good); }
+  a.scenario { color: inherit; text-decoration: none; cursor: pointer; }
+  a.scenario:hover { border-color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .name { font-weight: 600; line-height: 1.3; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
+  .faked { color: var(--warn); }
+  .result { color: var(--muted); font-size: 14px; }
+  .flags { font-size: 13px; }
+  dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--fg); }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+  .sheet-head > div { display: grid; gap: 4px; }
+  .sheet-head .name { font-size: 17px; }
+  .close { border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 16px; padding: 16px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; align-content: start; }
+  .checks li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0 6px; }
+  .checks .mark { font-weight: 700; }
+  .checks .ok .mark { color: var(--good); } .checks .bad .mark { color: var(--bad); }
+  .checks b { font-weight: 500; }
+  .checks .seen { color: var(--muted); }
+  video { display: block; width: auto; max-width: 100%; max-height: min(560px, calc(100dvh - 200px)); height: auto; margin: 0 auto; border-radius: 14px; background: var(--bg); }
+  .speed { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+  .sheet-body.landscape { grid-template-columns: 1fr; } .sheet-body.landscape .player { order: -1; }
+  @media (max-width: 620px) { .sheet-body { grid-template-columns: 1fr; } .player { order: -1; max-width: 280px; justify-self: center; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{TITLE}}</h1>
+    {{LINKS}}
+    <div class="summary">{{SUMMARY}}</div>
+  </header>
+  <section aria-labelledby="findings-title">
+    <h2 id="findings-title">Findings</h2>
+{{FINDINGS}}
+  </section>
+  <section aria-labelledby="scenarios-title">
+    <h2 id="scenarios-title">Scenarios</h2>
+    <div class="grid">
+{{SCENARIOS}}
+    </div>
+  </section>
+</main>
+<dialog id="viewer" aria-label="Scenario"></dialog>
+<script>
+{
+  const viewer = document.getElementById("viewer");
+  const open = (id) => {
+    const source = document.getElementById(`sheet-${id}`);
+    if (!source) return false;
+    viewer.replaceChildren(source.content.cloneNode(true));
+    viewer.querySelector(".close").addEventListener("click", () => viewer.close());
+    if (!viewer.open) viewer.showModal();
+    const video = viewer.querySelector("video");
+    if (video.dataset.audio) {
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    } else {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+    return true;
+  };
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => {
+    viewer.querySelector("video")?.pause();
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  });
+  const fromHash = () => {
+    const id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (!id) { if (viewer.open) viewer.close(); return; }
+    if (!open(id)) document.getElementById(id)?.scrollIntoView({ block: "start" });
+  };
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
+}
+</script>
+</body>
+</html>
