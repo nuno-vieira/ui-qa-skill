@@ -13,17 +13,7 @@ https://github.com/user-attachments/assets/c829b76c-91f7-49b1-a7a0-4c213f7fc297
 
 When a feature is large and has plenty of use cases and edge cases, it is much easier to watch a handful of short recordings than to manually QA every scenario yourself.
 
-`ui-qa` is an open [Agent Skill](https://agentskills.io) for running recorded, end-to-end UI QA passes on any platform (**iOS**, **Android**, **Web**, **React Native**, **Flutter**). Instead of handing you a text summary claiming *"tested and looks good"*, the agent:
-
-1. Plans concrete scenarios and edge cases before touching the app.
-2. Drives your running app on a simulator, emulator, device, or browser.
-3. Records one short, 1.5× constant-frame-rate H.264 video per scenario (preserving audio at 1× when audio/video matters).
-4. Verifies every expected outcome against the UI/accessibility tree, visual screenshots, logs, or API.
-5. Builds verifiable evidence where every bug links directly to the recording that shows it failing:
-   - **Interactive HTML report** (`report/index.html` + hashed `report/videos/`) for big feature passes — open locally or publish via Claude Artifacts / Cursor Canvas.
-   - **GitHub PR description Markdown report** (`build_pr_report.py` + `gh pr create --attach` / `gh pr edit --attach`) for bug fixes and PR showcases, with inline video players and `#<number>` autolink protection.
-
-Pair it with a local backend or fault-injection proxy (`references/faking-states.md`) to record edge states that staging rarely produces on demand (timeouts, partial failures, HTTP 500s, slow networks, empty states).
+`ui-qa` is an open [Agent Skill](https://agentskills.io) for running recorded, end-to-end UI QA passes on any platform (**iOS**, **Android**, **Web**, **React Native**, **Flutter**). Pair it with a local backend or fault-injection proxy (`references/faking-states.md`) to record edge states that staging rarely produces on demand (timeouts, partial failures, HTTP 500s, slow networks, empty states).
 
 ## Before & After
 
