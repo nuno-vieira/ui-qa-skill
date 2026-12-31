@@ -12,28 +12,27 @@
     --surface-hover: light-dark(#fcfcfd, #14141a);
     --fg: light-dark(#09090b, #fafafa);
     --muted: light-dark(#52525b, #a1a1aa);
-    --subtle: light-dark(#71717a, #71717a);
+    --subtle: light-dark(#52525b, #9ca3af);
     --line: light-dark(#e4e4e7, #232329);
     --line-strong: light-dark(#d4d4d8, #32323c);
-    --accent: light-dark(#005fff, #4586ff);
-    --accent-soft: light-dark(rgba(0, 95, 255, 0.08), rgba(69, 134, 255, 0.14));
-    --accent-border: light-dark(rgba(0, 95, 255, 0.24), rgba(69, 134, 255, 0.34));
-    --good: light-dark(#15803d, #4ade80);
-    --good-soft: light-dark(rgba(21, 128, 61, 0.09), rgba(74, 222, 128, 0.13));
-    --good-border: light-dark(rgba(21, 128, 61, 0.26), rgba(74, 222, 128, 0.32));
-    --warn: light-dark(#b45309, #fbbf24);
+    --accent: light-dark(#0052d9, #60a5fa);
+    --accent-soft: light-dark(rgba(0, 82, 217, 0.08), rgba(96, 165, 250, 0.14));
+    --accent-border: light-dark(rgba(0, 82, 217, 0.24), rgba(96, 165, 250, 0.34));
+    --good: light-dark(#166534, #4ade80);
+    --good-soft: light-dark(rgba(22, 101, 52, 0.09), rgba(74, 222, 128, 0.13));
+    --good-border: light-dark(rgba(22, 101, 52, 0.26), rgba(74, 222, 128, 0.32));
+    --warn: light-dark(#92400e, #fbbf24);
     --warn-fill: light-dark(#f59e0b, #fbbf24);
     --warn-soft: light-dark(rgba(245, 158, 11, 0.10), rgba(251, 191, 36, 0.13));
     --warn-border: light-dark(rgba(217, 119, 6, 0.28), rgba(251, 191, 36, 0.34));
-    --bad: light-dark(#dc2626, #f87171);
-    --bad-soft: light-dark(rgba(220, 38, 38, 0.09), rgba(248, 113, 113, 0.14));
-    --bad-border: light-dark(rgba(220, 38, 38, 0.26), rgba(248, 113, 113, 0.35));
+    --bad: light-dark(#b91c1c, #f87171);
+    --bad-soft: light-dark(rgba(185, 28, 28, 0.09), rgba(248, 113, 113, 0.14));
+    --bad-border: light-dark(rgba(185, 28, 28, 0.26), rgba(248, 113, 113, 0.35));
     --glow-blue: light-dark(rgba(0, 95, 255, 0.07), rgba(0, 95, 255, 0.15));
     --glow-green: light-dark(rgba(21, 128, 61, 0.04), rgba(74, 222, 128, 0.06));
-    --title-grad: light-dark(
-      linear-gradient(92deg, #09090b 0%, #1d4ed8 65%, #005fff 100%),
-      linear-gradient(92deg, #ffffff 0%, #78a8ff 65%, #4586ff 100%)
-    );
+    --title-start: light-dark(#09090b, #ffffff);
+    --title-mid: light-dark(#1d4ed8, #78a8ff);
+    --title-end: light-dark(#005fff, #4586ff);
     --mono: "SF Mono", ui-monospace, Menlo, monospace;
   }
   :root[data-theme=light] { color-scheme: light; }
@@ -72,9 +71,10 @@
 
   .header-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px 16px;
   }
 
   h1 {
@@ -84,10 +84,19 @@
     margin: 0;
     line-height: 1.1;
     text-wrap: balance;
-    background: var(--title-grad);
+    color: var(--fg);
+    background: linear-gradient(92deg, var(--title-start) 0%, var(--title-mid) 65%, var(--title-end) 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     width: fit-content;
+  }
+
+  @media print {
+    h1 {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
   }
 
   .theme-toggle {
@@ -154,6 +163,7 @@
     border-radius: 16px;
     padding: 20px 26px;
     width: fit-content;
+    max-width: 100%;
   }
 
   .ring { width: 124px; height: 124px; display: block; }
@@ -192,7 +202,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 14px;
   }
 
@@ -253,7 +263,7 @@
     font-weight: 600;
     color: var(--subtle);
   }
-  .num::before { content: "#"; opacity: 0.6; }
+  .num::before { content: "#"; }
 
   .name {
     font-size: 16px;
@@ -414,7 +424,7 @@
   <header>
     <div class="header-top">
       <h1>{{TITLE}}</h1>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
     </div>
     {{LINKS}}
     <div class="summary">{{SUMMARY}}</div>
@@ -439,6 +449,7 @@
   const currentTheme = () => root.dataset.theme || (media.matches ? "dark" : "light");
   const syncToggle = () => { toggle.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode"; };
   syncToggle();
+  media.addEventListener("change", syncToggle);
   toggle.addEventListener("click", () => {
     root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
     syncToggle();
