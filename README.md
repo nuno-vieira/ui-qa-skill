@@ -15,6 +15,14 @@ When a feature is large and has plenty of use cases and edge cases, it is much e
 
 `ui-qa` is an open [Agent Skill](https://agentskills.io) for running recorded, end-to-end UI QA passes on any platform (**iOS**, **Android**, **Web**, **React Native**, **Flutter**). Pair it with a local backend or fault-injection proxy (`references/faking-states.md`) to record edge states that staging rarely produces on demand (timeouts, partial failures, HTTP 500s, slow networks, empty states).
 
+## Demo
+
+Each QA pass generates a self-contained HTML report (light & dark mode) where every finding and scenario card opens its recorded video alongside the verified checks:
+
+![HTML QA Report Overview](assets/report-demo.png)
+
+![Scenario Video & Checks Modal](assets/report-modal.png)
+
 ## Before & After
 
 ![Frontend QA Agent Loop: Before and After](assets/before-after.png)
