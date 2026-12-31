@@ -25,6 +25,10 @@ When a feature is large and has plenty of use cases and edge cases, it is much e
 
 Pair it with a local backend or fault-injection proxy (`references/faking-states.md`) to record edge states that staging rarely produces on demand (timeouts, partial failures, HTTP 500s, slow networks, empty states).
 
+## Before & After
+
+![Frontend QA Agent Loop: Before and After](assets/before-after.png)
+
 ## Install
 
 Using the [skills.sh CLI](https://skills.sh) (works with Cursor, Claude Code, Codex, and other Agent Skills compatible tools):
